@@ -49,6 +49,23 @@ res <- fit_quad(transform(paper, y1 = y), "y1", beta)
 knitr::kable(res$table, digits = 3)
 res$sigma_hat
 ```
+```{r matrix-check}
+X <- model.matrix(res$fit)
+
+V <- res$sigma_hat^2 * solve(crossprod(X))
+
+cbind(
+  matrix_se = sqrt(diag(V)),
+  reported_se = coef(summary(res$fit))[, "Std. Error"]
+)
+```
+```{r residual-plot}
+plot(fitted(res$fit), residuals(res$fit),
+     xlab = "Fitted values",
+     ylab = "Residuals",
+     main = "Residuals vs Fitted Values")
+abline(h = 0, col = "red", lty = 2)
+```
 
 ## 5. Overlay
 
@@ -62,7 +79,34 @@ curve_table(res$fit, seq(-7, 7, by = 1))   # draw these points on your paper
 ```{r mc, cache = TRUE}
 knitr::kable(mc_check(beta, x, sigma, nrep = 1000), digits = 3)
 ```
+```{r rounding-check}
+res_exact <- fit_quad(dat, "y", beta)
+res_rounded <- fit_quad(dat, "y1", beta)
+
+knitr::kable(data.frame(
+  term = res$table$term,
+  estimate_exact = res_exact$table$estimate,
+  estimate_rounded = res_rounded$table$estimate,
+  estimate_transcribed = res$table$estimate,
+  se_exact = res_exact$table$se,
+  se_rounded = res_rounded$table$se,
+  se_transcribed = res$table$se
+), digits = 4)
+
+sqrt(mean((dat$y - dat$y1)^2))
+```
+```{r coefficient-correlation}
+round(cov2cor(vcov(res$fit)), 3)
+```
 
 ## 7. Reflection
 
 Write 150-300 words (see the assignment).
+
+All three 95% confidence intervals contained the true coefficients of 1, -0.25, and 0.25. However, I would not expect this to happen every time, since a 95% confidence interval is expected to contain the true parameter in approximately 95% of repeated experiments. This was supported by the Monte Carlo simulation, which yielded coverage rates of 95.5%, 95.7%, and 94.9%.
+
+The RMSE introduced by rounding was 0.0316, compared with 0.0258 for the combined plotting and transcription steps. Rounding therefore introduced slightly more error in this experiment, although the individual contributions of plotting and transcription cannot be determined separately. Neither source of error substantially changed the coefficient estimates or standard errors. The intercept changed from 1.07 to 1.08 after rounding, while the other coefficients remained unchanged to two decimal places.
+
+The intercept and quadratic coefficient had a strong negative correlation of -0.744. This is because an increase in the quadratic coefficient can be compensated for by a decrease in the intercept to maintain a similar fitted curve.
+
+ChatGPT correctly transcribed 28 of the 30 observations, with a maximum discrepancy of 0.1. Without the original R-generated values, I could identify potential errors by independently reading the graph paper and comparing the coordinates with the AI-generated CSV.
