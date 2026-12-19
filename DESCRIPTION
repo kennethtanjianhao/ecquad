@@ -1,4 +1,4 @@
-Package: ecquad
+Package: ecquadKT
 Title: Extra Credit: Quadratic Regression from Hand-Plotted Data
 Version: 0.1.0
 Authors@R: person("Kenneth", "Tan", email = "ken_tan@hsph.harvard.edu", role = c("aut", "cre"))

@@ -1,8 +1,10 @@
 ---
 title: "Extra credit: fitting a quadratic to hand-plotted data"
-author: "Your Name"
+author: "Kenneth Tan"
 date: "`r Sys.Date()`"
-output: rmarkdown::html_vignette
+output: 
+  rmarkdown::html_vignette: default
+  pdf_document: default
 vignette: >
   %\VignetteIndexEntry{Extra credit: fitting a quadratic to hand-plotted data}
   %\VignetteEngine{knitr::rmarkdown}
@@ -11,7 +13,7 @@ vignette: >
 
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4.5)
-library(ecquad)
+library(ecquadKT)
 ```
 
 ## 1. Design
@@ -35,9 +37,9 @@ knitr::kable(dat[, c("x", "y1")])   # the 30 (x, y) pairs to plot by hand
 
 ```{r import}
 ## Option A: typed by hand from your paper
-## paper <- read.csv(system.file("extdata", "typed.csv", package = "ecquad"))
+## paper <- read.csv(system.file("extdata", "typed.csv", package = "ecquadKT"))
 ## Option B: transcribed by an AI from your photo (record the tool and prompt)
-ai <- read.csv(system.file("extdata", "ai.csv", package = "ecquad"))
+ai <- read.csv(system.file("extdata", "ai.csv", package = "ecquadKT"))
 paper <- ai   
 compare_datasets(data.frame(x = dat$x, y = dat$y1), paper)
 ```
@@ -110,3 +112,10 @@ The RMSE introduced by rounding was 0.0316, compared with 0.0258 for the combine
 The intercept and quadratic coefficient had a strong negative correlation of -0.744. This is because an increase in the quadratic coefficient can be compensated for by a decrease in the intercept to maintain a similar fitted curve.
 
 ChatGPT correctly transcribed 28 of the 30 observations, with a maximum discrepancy of 0.1. Without the original R-generated values, I could identify potential errors by independently reading the graph paper and comparing the coordinates with the AI-generated CSV.
+
+## 8. AI use
+
+I used ChatGPT 6.2 Sol to transcribe the coordinates from my photographed
+graph paper. I submitted the photograph with the instruction to read the 30 ink crosses
+independently, round the coordinates to the nearest 0.1, and exclude the
+pencil curve. 

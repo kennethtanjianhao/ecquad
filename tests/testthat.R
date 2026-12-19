@@ -1,1 +1,1 @@
-library(testthat); library(ecquad); test_check("ecquad")
+library(testthat); library(ecquadKT); test_check("ecquadKT")
